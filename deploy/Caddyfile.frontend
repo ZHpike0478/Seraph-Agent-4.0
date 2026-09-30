@@ -1,0 +1,14 @@
+{$HERMES_FRONTEND_DOMAIN} {
+    encode zstd gzip
+
+    root * /srv/web
+    file_server
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' {$HERMES_BACKEND_ORIGIN}; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        Cache-Control "no-store"
+    }
+}

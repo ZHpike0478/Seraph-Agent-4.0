@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+build
+cmake-build-*
+.cache
+*.db
+*.db-shm
+*.db-wal
+browser-bridge/node_modules/

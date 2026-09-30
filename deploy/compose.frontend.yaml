@@ -1,0 +1,26 @@
+services:
+  frontend:
+    image: caddy:2.10.2
+    restart: unless-stopped
+    environment:
+      HERMES_FRONTEND_DOMAIN: ${HERMES_FRONTEND_DOMAIN:?set HERMES_FRONTEND_DOMAIN}
+      HERMES_BACKEND_ORIGIN: ${HERMES_BACKEND_ORIGIN:?set HERMES_BACKEND_ORIGIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile.frontend:/etc/caddy/Caddyfile:ro
+      - ./web:/srv/web:ro
+      - hermes_frontend_caddy_data:/data
+      - hermes_frontend_caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+
+volumes:
+  hermes_frontend_caddy_data:
+  hermes_frontend_caddy_config:

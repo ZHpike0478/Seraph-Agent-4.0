@@ -1,0 +1,11 @@
+{
+  "name": "hermes-cpp",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "cpp-httplib",
+    "curl",
+    "nlohmann-json",
+    "openssl",
+    "sqlite3"
+  ]
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f5">
+    <title>Seraph Agent</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/config.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <main id="login-view" class="login-layout">
+      <section class="login-brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <p class="eyebrow">YOUR PRIVATE AI WORKSPACE</p>
+        <h1>Think clearly.<br><span>Move forward.</span></h1>
+        <p class="brand-copy">A thoughtful place to ask, explore, and build on what you know.</p>
+        <div class="login-orbit orbit-one" aria-hidden="true"></div>
+        <div class="login-orbit orbit-two" aria-hidden="true"></div>
+      </section>
+      <section class="login-panel">
+        <div class="login-card">
+          <div class="brand-mark small-mark" aria-hidden="true">S</div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Sign in to Seraph Agent</h2>
+          <p class="muted">Continue to your personal assistant.</p>
+          <form id="login-form" class="stack-form">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="Your password">
+            <button class="primary-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="login-error" class="error-message" role="alert"></p>
+          <p class="login-footnote">Accounts are provisioned by your administrator.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="app-view" class="app-shell" hidden>
+      <aside class="sidebar">
+        <a class="wordmark" href="#" aria-label="Seraph Agent home"><span class="brand-mark small-mark">S</span><span>Seraph<span class="wordmark-light"> Agent</span></span></a>
+        <button id="new-chat" class="new-chat-button" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="chat" type="button"><span class="nav-icon" aria-hidden="true">◌</span> Chat</button>
+          <button class="nav-item" data-view="documents" type="button"><span class="nav-icon" aria-hidden="true">▤</span> My documents</button>
+          <button class="nav-item" data-view="settings" type="button"><span class="nav-icon" aria-hidden="true">⚙</span> Settings</button>
+          <button class="nav-item" data-view="activity" type="button" hidden><span class="nav-icon" aria-hidden="true">◷</span> Activity log</button>
+          <button class="nav-item" data-view="accounts" hidden type="button"><span class="nav-icon" aria-hidden="true">＋</span> Add accounts</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-dot"></span><span>Your private knowledge stays yours.</span></div>
+          <div class="profile-row">
+            <div id="avatar" class="avatar">S</div>
+            <div class="profile-copy"><strong id="profile-name">Seraph Agent user</strong><span id="profile-email"></span></div>
+            <button id="logout" class="icon-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="section-name">Chat</strong></div>
+          <div class="topbar-right"><span class="secure-label"><span aria-hidden="true">●</span> Private workspace</span><div id="top-avatar" class="avatar top-avatar">S</div></div>
+        </header>
+
+        <section id="chat-view" class="chat-layout" aria-label="Chat">
+          <div class="conversation-heading">
+            <div><p class="eyebrow">YOUR ASSISTANT</p><h1>A good place to start.</h1><p class="muted">Ask a question, explore an idea, or find something in your knowledge.</p></div>
+            <span class="model-chip"><span class="model-dot"></span> Seraph Agent</span>
+          </div>
+          <div id="messages" class="messages" aria-live="polite" aria-label="Conversation messages">
+            <div class="welcome-card">
+              <div class="welcome-icon" aria-hidden="true">✳</div>
+              <div><strong>What would you like to work on?</strong><p>I can help you reason through a question or find relevant information in your private documents.</p></div>
+            </div>
+          </div>
+          <aside id="provider-setup-required" class="provider-setup-required" role="status" hidden>
+            <strong>LLM provider setup required</strong>
+            <p id="provider-setup-message">An administrator must configure a provider before Seraph Agent can chat.</p>
+            <button id="provider-setup-link" class="secondary-button" type="button" hidden>Configure provider</button>
+          </aside>
+          <form id="chat-form" class="composer">
+            <label class="visually-hidden" for="message">Write a message</label>
+            <textarea id="message" rows="1" maxlength="65536" placeholder="Message Seraph Agent…" required></textarea>
+            <div class="composer-footer"><span class="composer-hint">Seraph Agent can make mistakes. Verify important information.</span><button id="send-message" class="send-button" type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button></div>
+          </form>
+        </section>
+
+        <section id="documents-view" class="documents-layout" hidden>
+          <div class="page-heading"><p class="eyebrow">YOUR KNOWLEDGE</p><h1>Private documents</h1><p class="muted">Add notes and reference material for Seraph Agent to use in your conversations.</p></div>
+          <form id="document-form" class="document-form">
+            <div class="document-form-heading"><div class="document-form-icon" aria-hidden="true">＋</div><div><h2>Add a document</h2><p class="muted">Only you can see and search these documents.</p></div></div>
+            <label for="document-title">Title</label>
+            <input id="document-title" name="title" maxlength="512" required placeholder="e.g. Project launch notes">
+            <label for="document-text">Content</label>
+            <textarea id="document-text" name="text" rows="5" maxlength="1048576" required placeholder="Paste notes or reference text here…"></textarea>
+            <div class="document-form-footer"><span class="muted">Up to 1 MB per document</span><button id="save-document" class="primary-button compact-button" type="submit">Add to my knowledge <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div class="document-list-heading"><div><h2>Your library</h2><p class="muted">Documents available in your private knowledge base.</p></div><button id="refresh-documents" class="text-button" type="button">Refresh</button></div>
+          <div id="documents-list" class="documents-list" aria-live="polite"></div>
+        </section>
+
+        <section id="activity-view" class="activity-layout" aria-label="Admin activity audit" hidden>
+          <div class="page-heading"><p class="eyebrow">ADMINISTRATION</p><h1>Activity log</h1><p class="muted">Recent API requests and outcomes for troubleshooting. Request and response contents are not recorded.</p></div>
+          <div class="activity-toolbar"><p class="muted">Visible to administrators only · newest first</p><button id="refresh-activity" class="text-button" type="button">Refresh</button></div>
+          <div id="activity-list" class="activity-list" aria-live="polite"></div>
+          <button id="load-more-activity" class="secondary-button activity-more" type="button" hidden>Load older activity</button>
+        </section>
+
+        <section id="accounts-view" class="documents-layout" aria-label="Account provisioning" hidden>
+          <div class="page-heading"><p class="eyebrow">ACCOUNT MANAGEMENT</p><h1>Add user accounts</h1><p class="muted" id="account-provisioning-description">Provision access to Seraph Agent.</p></div>
+          <form id="account-form" class="document-form">
+            <div class="document-form-heading"><div class="document-form-icon" aria-hidden="true">＋</div><div><h2>New account</h2><p class="muted">New accounts receive the regular User role by default.</p></div></div>
+            <label for="new-account-email">Email address</label>
+            <input id="new-account-email" name="email" type="email" autocomplete="off" maxlength="254" required placeholder="you@example.com">
+            <label for="new-account-name">Display name</label>
+            <input id="new-account-name" name="display_name" maxlength="128" placeholder="Optional">
+            <label for="new-account-password">Initial password</label>
+            <input id="new-account-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="1024" placeholder="At least 12 characters (or leave blank for OIDC)">
+            <label for="new-account-role" id="new-account-role-label" hidden>Role</label>
+            <select id="new-account-role" name="role" hidden>
+              <option value="user">User</option>
+              <option value="power_user">Power User</option>
+            </select>
+            <div class="document-form-footer"><span class="muted" id="account-role-note"></span><button id="create-account" class="primary-button compact-button" type="submit">Create account <span aria-hidden="true">→</span></button></div>
+            <p id="account-result" class="settings-footnote" role="status" aria-live="polite"></p>
+            <p id="account-error" class="error-message" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section id="settings-view" class="settings-layout" hidden>
+          <div class="settings-heading">
+            <p class="eyebrow">MAKE IT YOURS</p>
+            <h1>Settings</h1>
+            <p class="muted">Personalize your workspace and manage how Seraph Agent connects to your tools.</p>
+          </div>
+          <div class="settings-grid">
+            <nav class="settings-nav" aria-label="Settings sections">
+              <p class="settings-nav-label">CONFIGURATION</p>
+              <button class="settings-nav-item" data-setting="mcp" type="button"><span aria-hidden="true">⌘</span> MCP servers</button>
+              <button class="settings-nav-item" data-setting="webhooks" type="button"><span aria-hidden="true">↗</span> Webhooks</button>
+              <button class="settings-nav-item" data-setting="skills" type="button"><span aria-hidden="true">✳</span> Skills</button>
+              <button class="settings-nav-item" data-setting="automations" type="button"><span aria-hidden="true">◷</span> Automations</button>
+              <button class="settings-nav-item active" data-setting="theme" type="button"><span aria-hidden="true">◐</span> Color theme</button>
+              <button class="settings-nav-item" data-setting="tools" type="button"><span aria-hidden="true">⛭</span> Tools</button>
+              <button class="settings-nav-item" data-setting="providers" data-admin-only hidden type="button"><span aria-hidden="true">◈</span> LLM providers &amp; models</button>
+              <button class="settings-nav-item" data-setting="monitor" data-admin-only hidden type="button"><span aria-hidden="true">◉</span> Master Monitor</button>
+            </nav>
+
+            <div class="settings-content">
+              <section class="settings-panel" data-setting-panel="theme">
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">APPEARANCE</p><h2>Color theme</h2><p class="muted">Choose the look that feels right for your workspace.</p></div>
+                  <span class="settings-status ready-status"><span></span> Available now</span>
+                </div>
+                <div class="theme-options" role="group" aria-label="Color theme">
+                  <button class="theme-option" data-theme-choice="light" type="button" aria-pressed="false">
+                    <span class="theme-preview light-preview"><span></span><i></i><i></i><b></b></span>
+                    <span class="theme-option-copy"><strong>Light</strong><small>Clear and calm</small></span>
+                    <span class="theme-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="theme-option" data-theme-choice="dark" type="button" aria-pressed="false">
+                    <span class="theme-preview dark-preview"><span></span><i></i><i></i><b></b></span>
+                    <span class="theme-option-copy"><strong>Dark</strong><small>Easy on the eyes</small></span>
+                    <span class="theme-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="theme-option" data-theme-choice="system" type="button" aria-pressed="false">
+                    <span class="theme-preview system-preview"><span></span><i></i><i></i><b></b></span>
+                    <span class="theme-option-copy"><strong>System</strong><small>Follow your device</small></span>
+                    <span class="theme-check" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+                <p class="settings-footnote">Your theme preference is saved to your account.</p>
+              </section>
+
+              <section class="settings-panel integration-panel" data-setting-panel="mcp" hidden>
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">INTEGRATIONS</p><h2>MCP servers</h2><p class="muted">Save endpoint configuration for future Model Context Protocol connections.</p></div>
+                  <span class="settings-status ready-status">Configuration API ready</span>
+                </div>
+                <p class="settings-runtime-note">Saved endpoints are not connected or invoked yet. Use HTTPS for remote servers; local HTTP is limited to loopback hosts.</p>
+                <button class="secondary-button settings-add-button" data-settings-add="mcp" type="button">Add MCP server</button>
+                <form class="settings-entry-form" data-settings-form="mcp" hidden></form>
+                <div class="settings-items" data-settings-items="mcp" aria-live="polite"></div>
+              </section>
+
+              <section class="settings-panel integration-panel" data-setting-panel="webhooks" hidden>
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">INTEGRATIONS</p><h2>Webhooks</h2><p class="muted">Save outbound endpoint and event-subscription configuration.</p></div>
+                  <span class="settings-status ready-status">Configuration API ready</span>
+                </div>
+                <p class="settings-runtime-note">Delivery and signing are not active yet. Only HTTPS destinations are accepted; credentials and URL user-info are rejected.</p>
+                <button class="secondary-button settings-add-button" data-settings-add="webhooks" type="button">Add webhook</button>
+                <form class="settings-entry-form" data-settings-form="webhooks" hidden></form>
+                <div class="settings-items" data-settings-items="webhooks" aria-live="polite"></div>
+              </section>
+
+              <section class="settings-panel integration-panel" data-setting-panel="skills" hidden>
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">CAPABILITIES</p><h2>Skills</h2><p class="muted">Store reusable instructions for later runtime integration.</p></div>
+                  <span class="settings-status ready-status">Configuration API ready</span>
+                </div>
+                <p class="settings-runtime-note">Skill text is stored per account but is not loaded into prompts or executable code.</p>
+                <button class="secondary-button settings-add-button" data-settings-add="skills" type="button">Add skill</button>
+                <form class="settings-entry-form" data-settings-form="skills" hidden></form>
+                <div class="settings-items" data-settings-items="skills" aria-live="polite"></div>
+              </section>
+
+              <section class="settings-panel integration-panel" data-setting-panel="automations" hidden>
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">SCHEDULED WORK</p><h2>Automations</h2><p class="muted">Save task instructions and five-field cron schedule definitions.</p></div>
+                  <span class="settings-status ready-status">Configuration API ready</span>
+                </div>
+                <p class="settings-runtime-note">Automations are stored only; no scheduler or job execution worker is active yet.</p>
+                <button class="secondary-button settings-add-button" data-settings-add="automations" type="button">Create automation</button>
+                <form class="settings-entry-form" data-settings-form="automations" hidden></form>
+                <div class="settings-items" data-settings-items="automations" aria-live="polite"></div>
+              </section>
+
+              <section class="settings-panel integration-panel" data-setting-panel="tools" hidden>
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">AGENT CAPABILITIES</p><h2>Tools</h2><p class="muted">Review and control the tools available to your assistant.</p></div>
+                  <span class="settings-status ready-status">Enforced by server</span>
+                </div>
+                <p class="settings-runtime-note">Disabled tools are removed from model tool choices and rejected by direct and approval-based invocation routes.</p>
+                <button class="secondary-button settings-add-button" data-settings-add="tools" type="button">Configure tool</button>
+                <form class="settings-entry-form" data-settings-form="tools" hidden></form>
+                <div class="settings-items" data-settings-items="tools" aria-live="polite"></div>
+              </section>
+
+              <section class="settings-panel integration-panel" data-setting-panel="providers" hidden>
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">ADMINISTRATION</p><h2>LLM provider setup</h2><p class="muted">Configure the active chat provider for this Seraph instance.</p></div>
+                  <span class="settings-status" id="llm-provider-connection-status">Setup required</span>
+                </div>
+                <p id="llm-provider-setup-note" class="settings-runtime-note">Chat remains disabled until an administrator saves a provider. API credentials are encrypted at rest with the dedicated server encryption key; existing environment API keys are not used.</p>
+                <form id="llm-provider-form" class="monitor-config-form">
+                  <label class="settings-field" for="llm-provider-name">Provider name
+                    <input id="llm-provider-name" name="name" maxlength="128" required placeholder="For example, Local Ollama">
+                  </label>
+                  <label class="settings-field" for="llm-provider-base-url">OpenAI-compatible base URL
+                    <input id="llm-provider-base-url" name="base_url" type="url" inputmode="url" maxlength="2048" required placeholder="https://api.example.com/v1">
+                  </label>
+                  <label class="settings-field" for="llm-provider-model">Model identifier
+                    <input id="llm-provider-model" name="model" maxlength="256" required placeholder="model-name">
+                  </label>
+                  <label class="settings-field" for="llm-provider-api-key">Provider API key (optional for local providers)
+                    <input id="llm-provider-api-key" name="api_key" type="password" maxlength="4096" autocomplete="new-password" placeholder="Enter a key issued for Seraph; blank preserves saved key">
+                  </label>
+                  <label class="settings-checkbox-field" for="llm-provider-clear-key">
+                    <input id="llm-provider-clear-key" name="clear_api_key" type="checkbox">
+                    <span>Remove the saved provider API key</span>
+                  </label>
+                  <p id="llm-provider-key-status" class="settings-footnote" role="status" aria-live="polite"></p>
+                  <div class="document-form-footer">
+                    <span class="muted">Credential values are never returned to the browser after saving.</span>
+                    <button id="save-llm-provider" class="primary-button compact-button" type="submit">Save provider</button>
+                  </div>
+                  <p id="llm-provider-error" class="error-message" role="alert" hidden></p>
+                </form>
+                <button id="remove-llm-provider" class="text-button setting-delete" type="button" hidden>Remove provider and disable chat</button>
+              </section>
+
+              <section class="settings-panel integration-panel" data-setting-panel="monitor" hidden>
+                <div class="settings-panel-heading">
+                  <div><p class="eyebrow">ADMINISTRATION</p><h2>Master Seraph Agent Monitor</h2><p class="muted">Configure this instance to report its health and redacted operational events to your central Monitor.</p></div>
+                  <span class="settings-status" id="monitor-connection-status">Not configured</span>
+                </div>
+                <p class="settings-runtime-note">Reports use HTTPS and a bearer credential. Chat, document, request-body, account, IP-address, and URL-path details are not sent. Keep the credential blank to retain the saved value.</p>
+                <form id="monitor-form" class="monitor-config-form">
+                  <label class="settings-field" for="monitor-endpoint">Monitor server base URL
+                    <input id="monitor-endpoint" name="endpoint" type="url" inputmode="url" maxlength="2048" placeholder="https://monitor.example.com" required>
+                  </label>
+                  <label class="settings-field" for="monitor-bearer-token">Monitor bearer credential
+                    <input id="monitor-bearer-token" name="bearer_token" type="password" minlength="8" maxlength="2048" autocomplete="new-password" placeholder="Enter credential; saved value is never displayed">
+                  </label>
+                  <label class="settings-checkbox-field"><input id="monitor-enabled" name="enabled" type="checkbox"><span>Enable reporting</span></label>
+                  <div class="settings-form-actions">
+                    <button class="primary-button compact-button" type="submit">Save Monitor settings</button>
+                    <button class="secondary-button compact-button" id="refresh-monitor" type="button">Refresh status</button>
+                    <button class="secondary-button compact-button" id="test-monitor" type="button">Send report now</button>
+                  </div>
+                </form>
+                <p class="settings-footnote" id="monitor-delivery-details" aria-live="polite"></p>
+                <p class="error-message" id="monitor-error" role="status" hidden></p>
+              </section>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
